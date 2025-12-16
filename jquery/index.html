@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Basic Jquery</title>
+    <style>
+        .setbg{
+            background-color: aqua;
+            color: brown;
+            font-size: 24px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Basic Jquery</h1>
+    <p id="p1">Lorem ipsum dolor sit amet consectetur adipisicing elit. Fugiat animi, consequuntur non nihil nostrum, quo veritatis ab, quam similique quas expedita deserunt facilis dolores accusantium repellat quae atque qui? Illo.</p>
+    <p class="p2">Lorem ipsum dolor sit amet consectetur adipisicing elit. Quae quis eligendi facere reiciendis ipsam velit possimus, nostrum, impedit placeat repudiandae corrupti numquam magnam autem pariatur quidem sint sed assumenda qui.</p>
+    <span class="p2">Lorem ipsum dolor sit amet consectetur adipisicing elit.</span>
+    <article>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Eius culpa at quia veniam suscipit, placeat amet quidem voluptate! Tempore cupiditate iste veritatis repellat facilis. Delectus consequatur iusto ipsam alias reiciendis.</article>
+    
+    <script src="jquery-3.7.1.min.js"></script>
+    <script>
+        $(() => {
+            // alert('OK')
+            $("h1").css("color", "red")
+            $("p#p1").css("background-color", "yellow")
+            $("p.p2").css("background-color", "pink")
+            $("span.p2").css("background-color", "green")
+            $("article").addClass("setbg")
+            $("article").removeClass("setbg")
+            $("article").toggleClass("setbg")
+        })
+    </script>
+</body>
+</html>

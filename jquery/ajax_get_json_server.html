@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ajax get JSON from server</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"></head>
+<body>
+
+    <div class="jumbotron">
+        <div class="container">
+            <h1 class="display-3">Product data</h1>
+            <p class="lead">product data list</p>
+        </div>
+    </div>
+    
+    <div class="container">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>id</th>
+                    <th>name</th>
+                    <th>barcode</th>
+                    <th>qty</th>
+                    <th>price</th>
+                    <th>date</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+            </tbody>
+        </table>
+    </div>
+
+    <script src="jquery-3.7.1.min.js"></script>
+    <script>
+        $(function() {
+            $.getJSON('https://itgenius.co.th/sandbox_api/ministockapi/public/api/products', function(result){
+                
+                
+                console.log(result)
+                let trHTML = ""
+                $.each(result, (i, item) => {
+                    trHTML += `
+                    <tr>
+                        <td>${item.id}</td>
+                        <td>${item.product_name}</td>
+                        <td>${item.product_barcode}</td>
+                        <td>${item.product_qty}</td>
+                        <td>${item.product_price}</td>
+                        <td>${item.product_date}</td>
+                    </tr>`
+                })
+                
+                $("table tbody").append(trHTML)
+            })
+        })
+    </script>
+</body>
+</html>
